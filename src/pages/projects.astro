@@ -1,0 +1,198 @@
+---
+import Site from '../layouts/Site.astro';
+import { PROJECTS } from '../data/projects';
+
+const DESCRIPTION =
+  'Things Ritvika Mishra has built: Suzune, Meniscus, Bublet, a Linux container in Go, a toy programming language and more.';
+---
+
+<Site active="projects" title="projects" description={DESCRIPTION}>
+  <div class="head-row">
+    <h1 class="page-title">projects</h1>
+    <span class="head-kao">(⸝⸝๑﹏๑⸝⸝)</span>
+  </div>
+  <p class="intro">small stuff i've made...just because.</p>
+
+  <div class="pinboard">
+    {
+      PROJECTS.map((project) => (
+        <article class="pin" id={project.id}>
+          <div class="pin-name">{project.name}</div>
+          <p class="pin-desc">{project.description}</p>
+          <div class="pin-foot">
+            <div class="pin-stack">{project.stack.map((item, i) => <Fragment>{i > 0 && <span class="sep">·</span>}{item}</Fragment>)}</div>
+            <div class="pin-links">
+              {project.links.map((link) => (
+                <a href={link.href} target="_blank" rel="noopener">
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</Site>
+
+<style is:global>
+  a {
+    color: var(--rose-deep);
+  }
+
+  .head-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .page-title {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 50px;
+    line-height: 1;
+    color: var(--ink);
+    margin: 0;
+  }
+
+  .head-kao {
+    color: var(--rose-deep);
+    font-size: 16px;
+    margin-bottom: 6px;
+  }
+
+  .intro {
+    color: var(--ink-soft);
+    font-size: 16px;
+    max-width: 560px;
+    margin: 6px 0 40px;
+  }
+
+  .pinboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+
+  .pin {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.12s, box-shadow 0.12s;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .pin:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .pin-name {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 1.1;
+    margin-bottom: 5px;
+  }
+
+  .pin:nth-child(7n + 1) .pin-name,
+  .pin:nth-child(7n) .pin-name {
+    color: var(--rose-deep);
+  }
+
+  .pin:nth-child(7n + 2) .pin-name {
+    color: var(--peach);
+  }
+
+  .pin:nth-child(7n + 3) .pin-name {
+    color: var(--gold);
+  }
+
+  .pin:nth-child(7n + 4) .pin-name {
+    color: var(--sage);
+  }
+
+  .pin:nth-child(7n + 5) .pin-name {
+    color: var(--sky);
+  }
+
+  .pin:nth-child(7n + 6) .pin-name {
+    color: var(--lilac);
+  }
+
+  .pin-desc {
+    color: var(--ink-soft);
+    font-size: 14px;
+    line-height: 1.5;
+    flex: 1;
+    margin-bottom: 10px;
+  }
+
+  .pin-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .pin-stack {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--rose-deep);
+    letter-spacing: 0.02em;
+    min-width: 0;
+    flex-shrink: 1;
+  }
+
+  .pin-stack .sep {
+    color: var(--rose);
+    opacity: 0.5;
+    margin: 0 3px;
+  }
+
+  .pin-links {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    display: flex;
+    gap: 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    min-width: 0;
+  }
+
+  .pin-links a {
+    color: var(--forest-green);
+    font-weight: 600;
+  }
+
+  .pin-links a:hover {
+    color: var(--ink);
+  }
+
+  @media (max-width: 700px) {
+    .pinboard {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .pinboard {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .page-title {
+      font-size: 40px;
+    }
+  }
+</style>

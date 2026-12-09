@@ -1,0 +1,83 @@
+---
+import Site from '../layouts/Site.astro';
+import { SITE } from '../consts';
+import { profilePage, website } from '../lib/jsonld';
+
+const PANDA_WIDTH = 480;
+const PANDA_HEIGHT = 452;
+---
+
+<Site active="about" description={SITE.description} jsonLd={[website(), profilePage()]}>
+  <div class="about">
+    <h1 class="sr-only">{SITE.author} — {SITE.name}</h1>
+    <img
+      src="/images/panda-no.webp"
+      alt=""
+      class="panda-no-gif"
+      width={PANDA_WIDTH}
+      height={PANDA_HEIGHT}
+      fetchpriority="high"
+    />
+
+    <p class="about-intro">
+      Hi, myself Ritvika Mishra.
+      <br />Interested in systems and backend, lately diving deeper into agents, OS, databases &amp; distributed systems.
+
+      <br /><br />I do write-ups - tech, non-tech, random observations, little experiments and bits I find interesting.
+      <br /><br /><span class="welcome">Welcome to my corner of the internet :)</span>
+    </p>
+  </div>
+</Site>
+
+<style is:global>
+  html[data-theme="light"] {
+    --ink: #2a221a;
+    --ink-soft: #4a3f30;
+  }
+
+  /* shared.css owns the phone nav margin */
+  @media (min-width: 641px) {
+    .nav {
+      margin-bottom: 20px;
+    }
+  }
+
+  .about {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 10px;
+  }
+
+  .panda-no-gif {
+    width: 40%;
+    max-width: 290px;
+    height: auto;
+    display: block;
+    margin: 0 auto 20px;
+  }
+
+  .about-intro {
+    font-family: 'Inter', sans-serif;
+    font-size: 17.5px;
+    line-height: 1.55;
+    text-align: left;
+    max-width: 520px;
+    margin: 0 auto 24px;
+    color: var(--ink-soft);
+  }
+
+  .about-intro .welcome {
+    color: var(--rose-dark);
+  }
+
+  @media (max-width: 560px) {
+    .panda-no-gif {
+      width: 45%;
+    }
+
+    .about-intro {
+      font-size: 16px;
+    }
+  }
+</style>

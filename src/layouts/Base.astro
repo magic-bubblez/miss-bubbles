@@ -1,0 +1,28 @@
+---
+import Seo, { type SeoProps } from '../components/Seo.astro';
+import { FONTS, ROUTES, SITE } from '../consts';
+
+export interface BaseProps extends SeoProps {
+  themed?: boolean;
+  fontsHref?: string;
+}
+
+const { themed = true, fontsHref = FONTS.site, ...seo } = Astro.props;
+---
+
+<html lang={SITE.lang} data-theme={themed ? 'light' : undefined}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <Seo {...seo} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title={SITE.name} href={ROUTES.rss} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href={fontsHref} />
+    {themed && <script is:inline src="/theme.js"></script>}
+    <slot name="head" />
+  </head>
+  <body><slot /></body>
+</html>

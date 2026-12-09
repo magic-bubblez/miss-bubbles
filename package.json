@@ -3,12 +3,20 @@
   "version": "1.0.0",
   "private": true,
   "description": "ms. bubbles portfolio + auto content pipeline",
-  "type": "commonjs",
+  "type": "module",
   "scripts": {
-    "build": "node scripts/build-blog.js"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
   },
   "dependencies": {
-    "gray-matter": "^4.0.3",
-    "marked": "^15.0.0"
+    "@astrojs/markdown-remark": "^7.3.10",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^7.4.14",
+    "remark-breaks": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=22.23.4"
   }
 }

@@ -1,0 +1,243 @@
+---
+import { getCollection } from 'astro:content';
+import Site from '../layouts/Site.astro';
+import { CATEGORIES, ROUTES, type Category } from '../consts';
+import { EXTERNAL_POSTS } from '../data/external-posts';
+import { isoDate } from '../lib/format';
+
+const ALL_FILTER = 'all';
+const FILTERS = [ALL_FILTER, ...CATEGORIES] as const;
+type Filter = (typeof FILTERS)[number];
+
+const PILL_COLOR: Record<Filter, string> = {
+  all: 'var(--rose-dark)',
+  notes: 'var(--sage)',
+  technical: 'var(--sky)',
+  thinking: 'var(--lilac)',
+  observations: 'var(--gold)',
+};
+
+interface ListedPost {
+  title: string;
+  date: Date;
+  category: Category;
+  href: string;
+  external: boolean;
+}
+
+const internalPosts: ListedPost[] = (await getCollection('blog', ({ data }) => !data.draft)).map(
+  ({ id, data }) => ({
+    title: data.title,
+    date: data.date,
+    category: data.category,
+    href: ROUTES.blogPost(id),
+    external: false,
+  }),
+);
+const externalPosts: ListedPost[] = EXTERNAL_POSTS.map((post) => ({
+  ...post,
+  date: new Date(post.date),
+  external: true,
+}));
+const posts = [...internalPosts, ...externalPosts].sort((a, b) => b.date.valueOf() - a.date.valueOf());
+
+const countOf = (filter: Filter) =>
+  filter === ALL_FILTER ? posts.length : posts.filter((post) => post.category === filter).length;
+
+const filterId = (filter: Filter) => `f-${filter}`;
+
+const filterCss = [
+  ...CATEGORIES.map(
+    (category) =>
+      `#${filterId(category)}:checked~.wrap .posts li:not([data-cat="${category}"]) { display: none; }`,
+  ),
+  ...FILTERS.map(
+    (filter) =>
+      `#${filterId(filter)}:checked~.wrap label[for="${filterId(filter)}"] { background: ${PILL_COLOR[filter]}; border-color: ${PILL_COLOR[filter]}; color: #fff; }`,
+  ),
+].join('\n');
+---
+
+<Site
+  active="writing"
+  title="writing"
+  description="Essays and notes by Ritvika Mishra on backend systems, AI agents, databases and how to think and write clearly."
+>
+  {
+    FILTERS.map((filter) => (
+      <input
+        type="radio"
+        name="filter"
+        id={filterId(filter)}
+        class="f"
+        aria-label={filter}
+        checked={filter === ALL_FILTER}
+        slot="before"
+      />
+    ))
+  }
+
+  <div class="page-head">
+    <h1 class="page-title">writings</h1>
+    <div class="filters">
+      {
+        FILTERS.map((filter) => (
+          <label for={filterId(filter)} class="pill">
+            {filter} <span class="pill-count">{countOf(filter)}</span>
+          </label>
+        ))
+      }
+    </div>
+  </div>
+
+  <ul class="posts">
+    {
+      posts.map((post) => (
+        <li data-cat={post.category}>
+          <time class="date" datetime={post.date.toISOString()}>
+            {isoDate(post.date)}
+          </time>
+          <span class="title">
+            <a href={post.href} target={post.external ? '_blank' : undefined} rel={post.external ? 'noopener' : undefined}>
+              {post.title}
+            </a>
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+
+  <script is:inline>
+    (function () {
+      var cat = new URLSearchParams(location.search).get('cat');
+      if (!cat) return;
+      var radio = document.getElementById('f-' + cat);
+      if (radio) radio.checked = true;
+    })();
+  </script>
+</Site>
+
+<style is:global>
+  /* hidden radio inputs for CSS-only filter */
+  .f {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .page-head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px 24px;
+    margin-bottom: 36px;
+  }
+
+  .page-title {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 48px;
+    line-height: 1;
+    color: var(--ink);
+    margin: 0;
+    flex-shrink: 0;
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .pill {
+    display: inline-block;
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-size: 17px;
+    padding: 5px 18px;
+    border-radius: 999px;
+    border: 1.5px solid var(--border);
+    color: var(--muted);
+    background: transparent;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+    line-height: 1.4;
+  }
+
+  .pill:hover {
+    border-color: var(--ink-soft);
+    color: var(--ink);
+  }
+
+  .pill-count {
+    font-family: 'JetBrains Mono', monospace;
+    font-style: normal;
+    font-size: 10.5px;
+    margin-left: 3px;
+    opacity: 0.75;
+    vertical-align: 1px;
+  }
+
+  .posts {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .posts li {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 0;
+    padding: 7px 0;
+    align-items: baseline;
+  }
+
+  .posts .date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .posts .title {
+    font-size: 16.5px;
+    line-height: 1.5;
+    border-left: 1px dashed var(--border);
+    padding-left: 20px;
+  }
+
+  .posts .title a {
+    color: var(--rose-dark);
+  }
+
+  .posts .title a:hover {
+    color: var(--ink);
+  }
+
+  @media (max-width: 680px) {
+    .page-title {
+      font-size: 36px;
+    }
+
+    .pill {
+      font-size: 15px;
+      padding: 4px 14px;
+    }
+
+    .posts li {
+      grid-template-columns: 84px 1fr;
+    }
+
+    .posts .date {
+      white-space: nowrap;
+      font-size: 11.5px;
+    }
+
+    .posts .title {
+      padding-left: 14px;
+      font-size: 15.5px;
+    }
+  }
+</style>
+<style is:global set:html={filterCss}></style>

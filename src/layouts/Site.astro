@@ -1,0 +1,25 @@
+---
+// Consumers: page CSS goes in `<style is:global>` inside the page and contains only rules
+// that differ from `shared.css`.
+import '../styles/shared.css';
+import Base, { type BaseProps } from './Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import type { NavKey } from '../consts';
+
+interface Props extends BaseProps {
+  active?: NavKey;
+}
+
+const { active, ...rest } = Astro.props;
+---
+
+<Base {...rest}>
+  <slot name="head" slot="head" />
+  <slot name="before" />
+  <div class="wrap">
+    <Nav active={active} />
+    <slot />
+    <Footer />
+  </div>
+</Base>

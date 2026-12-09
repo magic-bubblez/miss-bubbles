@@ -1,0 +1,32 @@
+---
+import { NAV_ITEMS, ROUTES, SITE, type NavKey } from '../consts';
+
+interface Props {
+  active?: NavKey;
+}
+
+const { active } = Astro.props;
+---
+
+<nav class="nav">
+  <div class="nav-logo">
+    <a href={ROUTES.home}>{SITE.name}</a>
+  </div>
+  <div class="nav-links">
+    {
+      NAV_ITEMS.map((item) => (
+        <a
+          href={item.href}
+          class:list={[{ on: item.key === active }]}
+          aria-current={item.key === active ? 'page' : undefined}
+        >
+          {item.label}
+        </a>
+      ))
+    }
+    <button class="theme-toggle" aria-label="Toggle dark mode">
+      <span class="toggle-icon"></span>
+    </button>
+    <button class="nav-menu" aria-label="Menu" aria-expanded="false"></button>
+  </div>
+</nav>

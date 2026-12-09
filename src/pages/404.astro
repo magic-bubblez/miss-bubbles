@@ -1,0 +1,21 @@
+---
+import Site from '../layouts/Site.astro';
+import { ROUTES } from '../consts';
+---
+
+<Site title="not found" description="This page doesn't exist." noindex>
+  <h1 class="page-title">lost?</h1>
+  <p>this page doesn't exist. try <a href={ROUTES.home}>home</a> or <a href={ROUTES.writing}>writing</a>.</p>
+</Site>
+
+<style is:global>
+  .page-title {
+    font-family: 'Instrument Serif', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 50px;
+    line-height: 1;
+    color: var(--ink);
+    margin: 0;
+  }
+</style>
