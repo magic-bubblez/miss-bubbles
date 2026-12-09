@@ -21,7 +21,7 @@ const coverImage = data.cover
 ---
 
 <Site
-  active="writing"
+  focus
   title={data.title}
   description={data.description}
   type="article"
@@ -50,15 +50,9 @@ const coverImage = data.cover
 </Site>
 
 <style is:global>
-  @media (min-width: 641px) {
-    .nav {
-      margin-bottom: 48px;
-    }
-  }
-
   .post {
     max-width: 680px;
-    margin: 0 auto 72px;
+    margin: 24px auto 72px;
   }
 
   .post-meta {

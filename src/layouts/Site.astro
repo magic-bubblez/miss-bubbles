@@ -9,16 +9,17 @@ import type { NavKey } from '../consts';
 
 interface Props extends BaseProps {
   active?: NavKey;
+  focus?: boolean;
 }
 
-const { active, ...rest } = Astro.props;
+const { active, focus = false, ...rest } = Astro.props;
 ---
 
 <Base {...rest}>
   <slot name="head" slot="head" />
   <slot name="before" />
   <div class="wrap">
-    <Nav active={active} />
+    {!focus && <Nav active={active} />}
     <slot />
     <Footer />
   </div>
