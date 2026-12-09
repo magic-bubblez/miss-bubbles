@@ -1,5 +1,5 @@
 ---
-title: "[notes-misc] Took part in a hackathon"
+title: "Took part in a hackathon"
 date: 2026-05-22
 category: notes
 description: "built munshi at a hackathon: a testbed that scores AI agents on simulated indian bureaucratic workflows like pension disbursement."

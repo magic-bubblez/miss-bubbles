@@ -1,5 +1,5 @@
 ---
-title: "[notes-misc] Settlement & reconciliation in financial workflows"
+title: "Settlement & reconciliation in financial workflows"
 date: 2026-08-25
 category: notes
 description: "how settlement and reconciliation work in online payments: the gateway holding period, MDR and GST deductions, UTR, and matching three records."

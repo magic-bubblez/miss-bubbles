@@ -1,5 +1,5 @@
 ---
-title: "[notes-db] logs and indices in DB"
+title: "logs and indices in DB"
 date: 2026-11-10
 category: notes
 description: "notes on database storage: append-only logs, indexes, SSTables, and how an LSM-tree uses a memtable and write-ahead log to keep writes fast."

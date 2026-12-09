@@ -1,5 +1,5 @@
 ---
-title: "[notes-misc] September recap"
+title: "September recap"
 date: 2026-10-01
 category: notes
 description: "a september recap: a new internship offer, two prototypes, talks and events, and the reading and writing i didn't get to."
